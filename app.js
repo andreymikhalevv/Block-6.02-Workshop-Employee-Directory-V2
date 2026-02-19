@@ -2,6 +2,25 @@ import express from "express";
 const app = express();
 export default app;
 
+import employeesRouter from "#api/employees";
+
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("Hello MY employees!");
+});
+
+app.use("/employees", employeesRouter);
+
+app.use((err, req, res, next) => {
+  res.status(500).send("Something went wrong!");
+});
+
+/*__________This is the code before refactoring.__________
+//
+//
+//
+
 import employees from "#db/employees";
 
 app.get("/", (req, res) => {
@@ -31,4 +50,4 @@ app.get("/employees/:id", (req, res) => {
   }
 
   res.send(employee);
-});
+});*/
